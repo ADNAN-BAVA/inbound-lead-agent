@@ -1,10 +1,57 @@
+<div align="center">
+
 # Inbound Lead Agent
 
-An n8n workflow that reads incoming email, finds sales enquiries, researches the sender's company and drafts a reply. Nothing is sent until a person approves it.
+**Turn a sales enquiry in your inbox into a researched, ready-to-send reply. You just click Approve.**
+
+![n8n](https://img.shields.io/badge/n8n-workflow-EA4B71?logo=n8n&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google_Gemini-LLM-8E75B2?logo=googlegemini&logoColor=white)
+![Tavily](https://img.shields.io/badge/Tavily-web_research-0F766E)
+![Gmail](https://img.shields.io/badge/Gmail-inbox_and_replies-EA4335?logo=gmail&logoColor=white)
+![Google Sheets](https://img.shields.io/badge/Google_Sheets-lead_tracker-34A853?logo=googlesheets&logoColor=white)
+![Human in the loop](https://img.shields.io/badge/Human_in_the_loop-approval_required-F59E0B)
+
+[Why](#why-it-exists) · [How it works](#how-it-works) · [Setup](#setup) · [Testing](#testing) · [Limitations](#limitations)
+
+</div>
 
 ![n8n workflow](images/workflow.png)
 
+## Why it exists
+
+A demo request can sit unread between newsletters and job alerts. When someone does spot it, they still have to look up the company, decide if it is a fit, write a reply and log it. By then the buyer may be talking to someone else.
+
+This workflow does that groundwork as the email arrives and leaves the decision to you.
+
+| Without it | With it |
+|---|---|
+| Sort the inbox by hand | Each email is labelled `lead`, `not-lead` or `unsure` |
+| Search the company in several tabs | An agent researches it and scores the fit from 1 to 10 |
+| Write every reply from scratch | A draft answers what the sender asked |
+| Update the tracker later, or forget | The sheet records the lead, score, draft and status |
+| Worry about what an AI might send | Nothing goes out without your approval |
+
+### Who it is for
+
+- **Founders and small teams** who handle sales enquiries themselves
+- **SDRs** who want research and a first draft before they open the email
+- **Agencies and consultants** who get enquiries mixed into a busy inbox
+
 ## How it works
+
+```mermaid
+flowchart LR
+    A[New email] --> B{Sort and extract}
+    B -->|lead| C[Save lead]
+    B -->|unsure| R[Review tab]
+    B -->|not-lead| L[Log only]
+    C --> D[Research agent]
+    D --> E{Score 5 or higher?}
+    E -->|yes| F{You approve?}
+    E -->|no| G[Stays Enriched]
+    F -->|yes| H[Reply in thread]
+    F -->|no| I[Not approved]
+```
 
 | Stage | What happens |
 |---|---|
